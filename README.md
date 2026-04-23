@@ -1,163 +1,71 @@
 <p align="right">
-    <b>Codename: Sabrina</b><br>
+    <b>Project Code: Sabrina</b><br>
 </p>
 
-# mLITE
+# 🏥 SIMRS mLITE 
 
-mLITE adalah alternatif ringan dan aman untuk Sistem Informasi Kesehatan agar bisa dijalankan via Mobile / Browser. mLITE dibangun dari awal dengan berfokus pada kesederhanaan - programer pemula pun dapat membuat Module-Modul sendiri. Ini karena mLITE menerapkan sistem dan arsitektur aplikasi yang sangat mudah dalam bentuk Kerangka Kerja Mandiri (Independent Framework).
+**mLITE** adalah solusi Sistem Informasi Kesehatan (SIK) yang ringan, cepat, dan responsif. Proyek ini merupakan alternatif handal untuk manajemen rumah sakit atau klinik yang dapat diakses melalui browser maupun perangkat mobile.
 
-Oh iya, mLITE memiliki panduan pemasangan yang sangat mudah juga. Hanya perlu 1 langkah penyesuaian. Segera setelah anda menyalin file-file ke komputer / server dan pengaturan selesai, mLITE siap digunakan! Proses pemasangan bahkan tidak membutuhkan waktu sebanyak yang diperlukan untuk menyalin file-filenya ;-)
+Dibuat dengan fokus pada fleksibilitas, mLITE memungkinkan pengembang untuk membangun modul kustom secara mandiri berkat arsitektur *Independent Framework* yang sederhana namun bertenaga.
 
-Panel kontrol dan tampilan default sepenuhnya responsif, yang membuatnya dapat diakses dari perangkat mobile apa pun, bahkan di ponsel, berkat kerangka kerja CSS yang digunakan - Bootstrap. Setiap modul dapat menyesuaikan dengan CSS nya sendiri.
+---
 
-Masih banyak fitur-fitur tersembunyi untuk kebutuhan pengembangan. Silahkan jelajahi!!
+## 👥 Tim Pengembang 
 
-Kebutuhan Sistem
-----------------
+Proyek ini dikelola dan dikembangkan lebih lanjut oleh:
 
-Persyaratan sistem untuk mLITE  sangat sederhana, sehingga setiap server modern sudah cukup. Berikut persyaratan minimal yang diperlukan
+* **Armanda Dala Raja** * 📍 Asal: Indramayu, Jawa Barat
+    * *Software Engineer / Web Developer*
+* **Abdul Fathir** * 📍 Asal: Indramayu, Jawa Barat
+    * *Software Engineer / Collaborator*
 
-+ Apache 2.2+ dengan `mod_rewrite` atau Nginx
-+ PHP versi 7.4 - 8.3+
-+ MySQL atau MariaDB
+---
 
-Konfigurasi PHP harus memiliki ekstensi berikut:
+## 🚀 Fitur Unggulan
+* **Ultra Lightweight:** Performa cepat tanpa beban sistem yang berat.
+* **Fully Responsive:** Tampilan admin dan user menggunakan Bootstrap yang nyaman diakses dari smartphone.
+* **Easy Module System:** Kerangka kerja mandiri yang memudahkan pembuatan modul baru.
+* **Security Focused:** Proteksi folder sistem dan konfigurasi yang sudah dioptimasi.
 
-+ dom
-+ gd
-+ mbstring
-+ pdo
-+ zip
-+ cURL
+## 🛠 Kebutuhan Sistem
+Untuk menjalankan mLITE dengan lancar, pastikan server kamu memenuhi kriteria:
+* **Web Server:** Apache 2.2+ (dengan `mod_rewrite`) atau Nginx.
+* **PHP:** Versi 7.4 hingga 8.3+.
+* **Database:** MySQL atau MariaDB.
+* **Ekstensi PHP:** `dom`, `gd`, `mbstring`, `pdo`, `zip`, `cURL`.
 
-Pemasangan
-----------
+## 📦 Panduan Instalasi (Step-by-Step)
 
-### Pemasangan menggunakan composer.
-1. Install composer di server/PC dan jalankan perintah composer untuk pemasangan paket utama dan independensi
+Ikuti urutan langkah di bawah ini untuk menjalankan aplikasi di lingkungan lokal (XAMPP/Laragon):
 
-```
-$ composer create-project basoro/mlite
-```
+### 1. Persiapan Folder Proyek
+* Salin folder proyek ini ke direktori server lokal Anda (Contoh: `C:/xampp/htdocs/mLite`).
+* Pastikan semua file tersembunyi seperti `.htaccess` dan `.env` sudah ikut tersalin.
 
-2. Buat folder `uploads`, `tmp/` dan `admin/tmp`. Beberapa server mungkin memerlukan izin tambahan `chmod 777` untuk direktori dan file tersebut.
-
-3. Sesuaikan pengaturan di .env
-
-4. Buat database baru di MySQL/MariaDB dan import file `mlite_db.sql`
-
-5. Buka browser Anda dan navigasikan ke alamat tempat file mLITE berada.
-
-6. Silahkan login dengan Username: admin dan Password: admin
-
-### Pemasangan Manual
-1. Unduh versi terbaru [mLITE] (https://github.com/basoro/mlite).
-
-2. Ekstrak semua file dari paket terkompresi dan kemudian transfer ke direktori lokal atau server. Biasanya, file diunggah ke `www`,` htdocs` atau `public_html`.
-
-3. Install composer di server/PC dan jalankan perintah composer untuk pemasangan independensi
-```
-$ composer install
-```
-
-4. Buat folder `uploads`, `tmp/` dan `admin/tmp`. Beberapa server mungkin memerlukan izin tambahan `chmod 777` untuk direktori dan file tersebut.
-
-5. Sesuaikan pengaturan di .env
-
-6. Buat database baru di MySQL/MariaDB dan import file `mlite_db.sql` (tambahkan sql-mode = '' pada my.cnf atau jalankan perintah berikut)
-
-```
-$ sed -i "/user=mysql/a sql-mode = ''" /etc/my.cnf
-```
-
-7. Buka browser Anda dan navigasikan ke alamat tempat file mLITE berada.
-
-8. Silahkan login dengan Username: admin dan Password: admin
-
-### Pemasangan menggunakan docker.
-1. Download file release terbaru [mLITE] atau lakukan git clone.
-
-```
-$ git clone https://github.com/basoro/mlite.git
-```
-Sesuaikan environment variable di .env seperti port APP dan MySQL dari default ke port yang anda inginkan (atau biarkan defautl saja). 
-
-2. Jalankan perintah docker-compose
-```
-$ cd mlite/docker && docker-compose build && docker-compose up -d
-```
-
-3. Buka browser Anda dan navigasikan ke alamat URL_ADDRESS:8088.
-
-4. Silahkan login dengan Username: admin dan Password: admin
-
-
-## Catatan:
-Untuk setiap kali update, silahkan jalankan perintah
-```
-$ composer update
-```
-Ini untuk menambahkan dependensi baru pada aplikasi
-
-
-## Peringatan!
-
-+ Untuk pengguna Apache, pastikan file `.htaccess` juga ada di server. Tanpanya mLITE tidak akan berfungsi.
-+ Untuk pengguna Nginx, tambahkan konfigurasi berikut di pengaturan nginx.conf (atau sejenisnya)
-
+### 2. Instalasi Dependensi (Composer)
+Buka **Git Bash** atau Terminal di dalam folder proyek tersebut, lalu jalankan perintah:
 ```bash
-location  / {
-    index  index.php;
-    if (!-e $request_filename) {
-        rewrite / /index.php last;
-    }
-}
+composer install
 
-location ^~ /systems/data/ {
-    deny all;
-    return 403;
-}
+3.  **Persiapan Folder:**
+    Pastikan folder `uploads/`, `tmp/`, dan `admin/tmp/` sudah ada dan memiliki izin akses yang benar.
+4.  **Konfigurasi Database:**
+    * Buat database baru di MySQL.
+    * Import file `mlite_db.sql`.
+    * Sesuaikan kredensial database pada file `.env`.
+5.  **Akses Aplikasi:**
+    Buka browser ke alamat proyek. Login Default:
+    * **Username:** `admin`
+    * **Password:** `admin`
 
-location ~* \.(sdb|txt|env|md)$ {
-    deny all;
-    return 403;
-}
+---
 
-location  /admin {
-    index index.php;
-    try_files $uri $uri/ /admin/index.php?$args;
-}
-```
+## ⚠️ Catatan Penting
+* **Keamanan:** Segera ubah password admin setelah login pertama kali.
+* **Update:** Jika ada penambahan library di masa depan, jalankan `composer update`.
+* **Server:** Untuk pengguna Nginx, pastikan konfigurasi `location` sudah diarahkan ke `index.php`.
 
-Jika ada didalam folder, misalnya `lite`
-
-```bash
-location  /lite {
-    index  index.php;
-    if (!-e $request_filename) {
-        rewrite / /lite/index.php last;
-    }
-}
-
-location ^~ /lite/systems/data/ {
-    deny all;
-    return 403;
-}
-
-location ~* \.(sdb|txt|env|md)$ {
-    deny all;
-    return 403;
-}
-
-location  /lite/admin {
-    index index.php;
-    try_files $uri $uri/ /lite/admin/index.php?$args;
-}
-```
-
-Untuk masuk ke panel administrasi, tambahkan `/admin/` di akhir URL.
-#### Login: `admin` Kata sandi: `admin`
-Ini harus diubah segera setelah login untuk alasan keamanan. Juga dapat mengganti nama direktori dengan panel administrasi.  (Anda perlu mengubahnya pada `config.php`)
-
-## Demo
-Untuk Demo dan Info lebih lanjut di https://mlite.id
+---
+<p align="center">
+    Dikembangkan by Armanda Dala Raja&Abdul Fathir Iman
+</p>
